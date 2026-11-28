@@ -1,5 +1,5 @@
 /*!
- * Netflix Experience for Lampa v2.1.0
+ * Netflix Experience for Lampa v2.2.0
  * Full Netflix-inspired UI/UX plugin for Lampa (Android TV / Smart TV)
  * License: MIT
  * Built from modular source files via build.js (strict ES5 WebView-safe)
@@ -16,7 +16,7 @@
    ========================================================================== */
 
 var NF = {
-    VERSION: '2.1.0',
+    VERSION: '2.2.0',
     ID: 'netflix_experience',
     STYLE_ID: 'nf-lampa-styles',
     KEYS: {
@@ -1761,7 +1761,7 @@ NF.Search = {
 
 // --- js/init.js ---
 /* ==========================================================================
-   Netflix Experience for Lampa — Safe Bootstrap & Manifest Registration
+   Netflix Experience for Lampa v2.2.0 — Safe Self-Healing Bootstrap
    ========================================================================== */
 
 NF.registerManifest = function () {
@@ -1770,7 +1770,7 @@ NF.registerManifest = function () {
         type: 'other',
         version: NF.VERSION,
         name: 'Netflix Experience',
-        description: 'Полноценный интерфейс в стиле Netflix для Lampa (Android TV / Smart TV)',
+        description: 'Современный интерфейс Netflix TV (2025/2026) для Lampa',
         component: NF.ID
     };
     try {
@@ -1782,10 +1782,23 @@ NF.registerManifest = function () {
     } catch (e) {}
 };
 
+NF.cleanupLegacyVersions = function () {
+    try {
+        var oldStyle = document.getElementById(NF.STYLE_ID);
+        if (oldStyle && oldStyle.parentNode) oldStyle.parentNode.removeChild(oldStyle);
+        var oldBars = document.querySelectorAll('.nf-topbar, .nf-hero');
+        for (var i = 0; i < oldBars.length; i++) {
+            if (oldBars[i].parentNode) oldBars[i].parentNode.removeChild(oldBars[i]);
+        }
+    } catch (e) {}
+};
+
 NF.start = function () {
-    if (window.plugin_netflix_experience_ready) return;
+    if (window.plugin_netflix_v220_ready) return;
+    window.plugin_netflix_v220_ready = true;
     window.plugin_netflix_experience_ready = true;
 
+    NF.cleanupLegacyVersions();
     NF.registerManifest();
     NF.registerTranslations();
     NF.injectStyles(NF_COMPILED_CSS);
@@ -1799,6 +1812,10 @@ NF.start = function () {
     NF.Search.init();
 
     NF.state.initialized = true;
+
+    if (window.Lampa && Lampa.Noty && typeof Lampa.Noty.show === 'function') {
+        try { Lampa.Noty.show('Netflix UI v' + NF.VERSION + ' активен'); } catch (e) {}
+    }
 };
 
 if (window.appready) {
