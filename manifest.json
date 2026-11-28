@@ -1,0 +1,13 @@
+{
+  "id": "netflix_experience",
+  "name": "Netflix Experience for Lampa",
+  "version": "1.1.0",
+  "type": "other",
+  "entry": "plugin.js",
+  "description": "Полноценный интерфейс в стиле Netflix для Lampa (Android TV / Smart TV) с Hero-баннером, верхней навигацией, прогрессом просмотра и облегчённым режимом.",
+  "compatibility": {
+    "lampa": ">=2.0.0",
+    "platforms": ["Android TV", "Google TV", "LG webOS", "Samsung Tizen", "Desktop", "Mobile"]
+  },
+  "license": "MIT"
+}
